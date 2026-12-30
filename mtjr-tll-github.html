@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="متجر طلال — تسوّق المنتجات واطلب بسهولة، والدفع عند الاستلام أو بالتحويل بعد تأكيد الطلب." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5d'/%3E%3Cpath d='M18 24h28l-3 24H21z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 24v-4a7 7 0 0 1 14 0v4' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E" />
+<title>متجر طلال</title>
+<!--
+  متجر طلال — نسخة GitHub Pages (ملف واحد مستقل، بدون خادم)
+
+  لإضافة منتج: أضف سطراً داخل قائمة PRODUCTS في أسفل هذا الملف، مثال:
+  { id: 1, name: "اسم المنتج", description: "وصف قصير", category: "التصنيف",
+    price: 49.99, compareAt: 79.99, stock: 10, image: "رابط صورة المنتج أو اتركه فارغاً" },
+
+  لاستلام الطلبات على واتساب: ضع رقم المتجر مع رمز الدولة في WHATSAPP_NUMBER
+  مثال: "9665xxxxxxxx" — عندها يرسل زر تأكيد الطلب تفاصيل الطلب إلى واتساب مباشرة.
+  رسوم التوصيل بالريال في DELIVERY_FEE (صفر = توصيل مجاني).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --surface-alt: #eef2f0;
+    --text: #16211d;
+    --dim: #5d6d67;
+    --border: #dde5e1;
+    --accent: #0b6e5d;
+    --accent-strong: #085446;
+    --on-accent: #ffffff;
+    --gold: #b8860b;
+    --danger: #b3261e;
+    --hero-a: #0b6e5d;
+    --hero-b: #084c3f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1210;
+      --surface: #161e1a;
+      --surface-alt: #1e2823;
+      --text: #eef4f1;
+      --dim: #9db3aa;
+      --border: #2a3831;
+      --accent: #2fbf9f;
+      --accent-strong: #2fbf9f;
+      --on-accent: #052e26;
+      --gold: #e0aa3e;
+      --danger: #f28b82;
+      --hero-a: #0e5a4b;
+      --hero-b: #07332a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; font-family: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  a { color: var(--accent-strong); }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
+
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-bar { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .brand-mark {
+    width: 44px; height: 44px; flex: 0 0 auto; border-radius: 14px;
+    background: var(--accent); color: var(--on-accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand { flex: 1; min-width: 0; }
+  .brand h1 { margin: 0; font-size: 19px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand p { margin: 0; font-size: 13px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav.tabs { display: flex; gap: 4px; flex: 0 0 auto; }
+  nav.tabs button {
+    position: relative; display: flex; align-items: center; gap: 6px;
+    border: 0; background: transparent; color: var(--dim);
+    border-radius: 12px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+  }
+  nav.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .cart-badge {
+    position: absolute; top: -4px; inset-inline-start: -2px;
+    min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+    background: var(--gold); color: #fff; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero {
+    margin-top: 16px; border-radius: 24px; color: #fff; overflow: hidden;
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    padding: 28px 24px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .hero-text { flex: 1 1 260px; }
+  .hero h2 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 34px); line-height: 1.3; }
+  .hero p { margin: 0; font-size: 15px; opacity: .88; }
+  .hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hero-points span {
+    border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+    padding: 4px 12px; font-size: 13px; font-weight: 500;
+  }
+  .hero-art { flex: 0 0 auto; opacity: .95; }
+
+  main { padding-bottom: 110px; }
+  .toolbar { margin: 20px 0 14px; display: flex; flex-direction: column; gap: 12px; }
+  .input {
+    width: 100%; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); border-radius: 12px; padding: 9px 14px; font-size: 16px; outline: none;
+  }
+  .input:focus { border-color: var(--accent); }
+  textarea.input { min-height: auto; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--dim);
+    border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 500; min-height: 36px;
+  }
+  .chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 640px) { .grid { gap: 16px; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card-media { position: relative; }
+  .card-media img, .monogram { width: 100%; aspect-ratio: 1 / 1; display: block; object-fit: cover; }
+  .monogram {
+    background: var(--surface-alt); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 700;
+  }
+  .discount {
+    position: absolute; top: 8px; inset-inline-start: 8px;
+    background: var(--danger); color: #fff; border-radius: 999px;
+    padding: 2px 10px; font-size: 12px; font-weight: 700;
+  }
+  .soldout {
+    position: absolute; inset-inline: 0; bottom: 0; background: rgba(0,0,0,.55);
+    color: #fff; text-align: center; padding: 4px; font-size: 14px; font-weight: 700;
+  }
+  .card-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .card-cat { font-size: 12px; font-weight: 500; color: var(--accent-strong); }
+  .card-body h3 { margin: 0; font-size: 16px; line-height: 1.5; }
+  .card-desc {
+    margin: 0; font-size: 14px; color: var(--dim);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-foot { margin-top: auto; padding-top: 8px; }
+  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .price { font-size: 18px; font-weight: 700; color: var(--accent-strong); }
+  .compare { font-size: 14px; color: var(--dim); text-decoration: line-through; }
+  .low-stock { margin: 2px 0 0; font-size: 12px; font-weight: 500; color: var(--gold); }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; border: 0; border-radius: 12px; padding: 10px 16px;
+    background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700;
+    text-decoration: none;
+  }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); }
+  .add-btn { margin-top: 8px; }
+  .stepper {
+    margin-top: 8px; display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface-alt); border-radius: 12px; padding: 4px;
+  }
+  .stepper button {
+    width: 40px; height: 40px; min-height: 40px; border: 0; border-radius: 9px;
+    font-size: 18px; font-weight: 700; background: var(--surface); color: var(--text);
+  }
+  .stepper button.plus { background: var(--accent); color: var(--on-accent); }
+  .stepper .qty { font-weight: 700; min-width: 32px; text-align: center; }
+
+  .empty {
+    margin-top: 20px; border: 1.5px dashed var(--border); background: var(--surface);
+    border-radius: 24px; padding: 56px 24px; text-align: center;
+  }
+  .empty .ring {
+    width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%;
+    background: var(--surface-alt); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .empty h3 { margin: 0 0 4px; font-size: 18px; }
+  .empty p { margin: 0; color: var(--dim); font-size: 14px; }
+  .empty .btn { width: auto; margin: 20px auto 0; padding-inline: 28px; }
+
+  .cart-layout { display: grid; gap: 24px; margin-top: 20px; }
+  @media (min-width: 900px) { .cart-layout { grid-template-columns: 1fr 380px; align-items: start; } }
+  .cart-layout h2 { margin: 0 0 12px; font-size: 20px; }
+  .lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .line {
+    display: flex; gap: 12px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 24px; padding: 12px;
+  }
+  .line img, .line .monogram { width: 80px; height: 80px; flex: 0 0 auto; border-radius: 16px; aspect-ratio: auto; font-size: 30px; }
+  .line-body { flex: 1; min-width: 0; }
+  .line-body h3 { margin: 0; font-size: 16px; }
+  .line-unit { margin: 2px 0 0; font-size: 14px; color: var(--dim); }
+  .line-row { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .line-row .stepper { margin-top: 0; }
+  .line-row .stepper button { width: 36px; height: 36px; min-height: 36px; }
+  .line-total { font-weight: 700; color: var(--accent-strong); }
+  .totals {
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 24px; padding: 16px; font-size: 14px;
+  }
+  .totals .row { display: flex; justify-content: space-between; padding: 3px 0; }
+  .totals .row dt { color: var(--dim); }
+  .totals .row dd { margin: 0; font-weight: 600; }
+  .totals .grand { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; font-size: 16px; }
+  .totals .grand dt { color: var(--text); font-weight: 700; }
+  .totals .grand dd { font-weight: 700; color: var(--accent-strong); }
+  .pay-note { margin: 8px 0 0; font-size: 12px; color: var(--dim); }
+
+  form.checkout {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .field label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; }
+  .field .error { margin: 4px 0 0; font-size: 14px; color: var(--danger); }
+  .ltr { direction: ltr; text-align: left; }
+
+  .notice {
+    margin-top: 16px; border: 1px solid var(--border); background: var(--surface);
+    border-radius: 16px; padding: 14px 16px; font-size: 14px; font-weight: 500;
+  }
+  .order-done {
+    margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 24px; padding: 24px;
+  }
+  .order-done h2 { margin: 0 0 6px; font-size: 20px; }
+  .order-done p { margin: 0 0 12px; color: var(--dim); font-size: 14px; }
+  .order-summary {
+    white-space: pre-wrap; word-break: break-word; background: var(--surface-alt);
+    border-radius: 16px; padding: 16px; font-size: 14px; line-height: 1.9; margin: 0 0 16px;
+    font-family: inherit;
+  }
+  .order-actions { display: flex; flex-direction: column; gap: 10px; }
+  @media (min-width: 640px) { .order-actions { flex-direction: row; } .order-actions .btn { flex: 1; } }
+
+  .checkout-bar {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 20;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .checkout-bar .inner { padding-bottom: 12px; }
+  .checkout-bar button {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    border: 0; border-radius: 16px; padding: 14px 20px;
+    background: var(--accent); color: var(--on-accent);
+    font-size: 15px; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,.22);
+  }
+  .checkout-bar .left { display: flex; align-items: center; gap: 8px; }
+
+  footer.site { border-top: 1px solid var(--border); padding: 22px 0 30px; margin-top: 8px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; justify-content: space-between; }
+  footer.site p { margin: 0; font-size: 13px; color: var(--dim); }
+  footer.site strong { color: var(--text); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-bar">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.7-5h14.6L21 9M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-6h6v6"/></svg>
+    </div>
+    <div class="brand">
+      <h1>متجر طلال</h1>
+      <p>تسوّق واطلب بسهولة</p>
+    </div>
+    <nav class="tabs" aria-label="أقسام المتجر">
+      <button type="button" id="tab-shop" aria-pressed="true">المتجر</button>
+      <button type="button" id="tab-cart" aria-pressed="false" aria-label="السلة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        السلة
+        <span class="cart-badge" id="cart-badge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <!-- ===== واجهة المتجر ===== -->
+  <section id="view-shop" aria-label="المتجر">
+    <div class="hero">
+      <div class="hero-text">
+        <h2>أهلاً بك في متجر طلال</h2>
+        <p>اختر منتجاتك، أضفها للسلة، وأكّد طلبك في دقيقة. الدفع عند الاستلام أو بالتحويل بعد تأكيد الطلب.</p>
+        <div class="hero-points">
+          <span>الدفع عند الاستلام</span>
+          <span>طلب سريع بدون تسجيل</span>
+          <span id="delivery-point">توصيل مجاني</span>
+        </div>
+      </div>
+      <svg class="hero-art" width="120" height="100" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+        <path d="M14 38l8-24h76l8 24" stroke="rgba(255,255,255,.9)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M14 38a11 11 0 0 0 22 0 11 11 0 0 0 22 0 11 11 0 0 0 22 0 11 11 0 0 0 22 0" stroke="rgba(255,255,255,.9)" stroke-width="4" fill="none"/>
+        <path d="M22 52v38h76V52" stroke="rgba(255,255,255,.9)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M48 90V66h24v24" stroke="#f2c94c" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="toolbar" id="toolbar" hidden>
+      <input class="input" type="search" id="search" placeholder="ابحث عن منتج…" aria-label="البحث عن منتج" />
+      <div class="chips" id="chips" role="group" aria-label="تصنيفات المنتجات"></div>
+    </div>
+
+    <div id="shop-content"></div>
+  </section>
+
+  <!-- ===== السلة وإتمام الطلب ===== -->
+  <section id="view-cart" aria-label="سلة التسوق" hidden>
+    <div id="cart-content"></div>
+  </section>
+
+  <!-- ===== تأكيد الطلب ===== -->
+  <section id="view-done" aria-label="تأكيد الطلب" hidden>
+    <div class="order-done">
+      <h2>طلبك جاهز</h2>
+      <p id="done-hint">راجع تفاصيل طلبك ثم أرسله للمتجر ليتم تأكيده وتجهيزه.</p>
+      <pre class="order-summary" id="order-summary"></pre>
+      <div class="order-actions">
+        <a class="btn" id="whatsapp-send" href="#" target="_blank" rel="noreferrer" hidden>إرسال الطلب واتساب</a>
+        <button type="button" class="btn secondary" id="copy-order">نسخ تفاصيل الطلب</button>
+        <button type="button" class="btn secondary" id="back-shop">العودة للمتجر</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>متجر طلال</strong> · جميع الحقوق محفوظة <span id="year"></span></p>
+    <p>الدفع عند الاستلام أو بالتحويل بعد تأكيد الطلب</p>
+  </div>
+</footer>
+
+<div class="checkout-bar" id="checkout-bar" hidden>
+  <div class="wrap inner">
+    <button type="button" id="checkout-bar-btn">
+      <span class="left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span id="checkout-bar-label">إتمام الطلب</span>
+      </span>
+      <span id="checkout-bar-total"></span>
+    </button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   إعدادات المتجر — عدّل هنا فقط
+   ============================================================ */
+var STORE_NAME = "متجر طلال";
+var WHATSAPP_NUMBER = "";   // رقم واتساب المتجر مع رمز الدولة، مثال: "9665xxxxxxxx"
+var DELIVERY_FEE = 0;       // رسوم التوصيل بالريال (0 = مجاني)
+
+/* المنتجات — أضف منتجاً جديداً بسطر واحد داخل القائمة:
+   { id: 1, name: "اسم المنتج", description: "وصف قصير", category: "التصنيف",
+     price: 49.99, compareAt: 79.99, stock: 10, image: "" },
+   compareAt هو السعر قبل الخصم (اختياري)، وimage رابط صورة المنتج (اختياري). */
+var PRODUCTS = [
+];
+
+/* ============================================================
+   منطق المتجر
+   ============================================================ */
+var cart = {};              // { productId: quantity }
+var view = "shop";          // shop | cart | done
+var searchText = "";
+var activeCategory = "";
+var lastOrderText = "";
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function money(riyals) {
+  return riyals.toLocaleString("ar-SA", { maximumFractionDigits: 2 }) + " ر.س";
+}
+function productById(id) {
+  for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+  return null;
+}
+function cartLines() {
+  var lines = [];
+  Object.keys(cart).forEach(function (id) {
+    var p = productById(Number(id));
+    if (p && cart[id] > 0) lines.push({ product: p, qty: cart[id] });
+  });
+  return lines;
+}
+function cartCount() {
+  return cartLines().reduce(function (s, l) { return s + l.qty; }, 0);
+}
+function subtotal() {
+  return cartLines().reduce(function (s, l) { return s + l.product.price * l.qty; }, 0);
+}
+function setQty(product, qty) {
+  var capped = Math.min(qty, product.stock);
+  if (capped <= 0) delete cart[product.id];
+  else cart[product.id] = capped;
+  render();
+}
+function showNotice(text) {
+  var n = $("notice");
+  n.textContent = text;
+  n.hidden = !text;
+}
+function mediaHtml(product) {
+  if (product.image) {
+    return '<img src="' + esc(product.image) + '" alt="' + esc(product.name) + '" loading="lazy" />';
+  }
+  var letter = (product.name || "؟").trim().charAt(0) || "؟";
+  return '<div class="monogram" aria-hidden="true">' + esc(letter) + "</div>";
+}
+function stepperHtml(product, qty) {
+  return '<div class="stepper">' +
+    '<button type="button" class="plus" data-action="inc" data-id="' + product.id + '"' +
+      (qty >= product.stock ? " disabled" : "") +
+      ' aria-label="زيادة كمية ' + esc(product.name) + '">+</button>' +
+    '<span class="qty" aria-label="الكمية في السلة ' + qty + '">' + qty + "</span>" +
+    '<button type="button" data-action="dec" data-id="' + product.id +
+      '" aria-label="إنقاص كمية ' + esc(product.name) + '">−</button>' +
+    "</div>";
+}
+
+function renderShop() {
+  var toolbar = $("toolbar");
+  var box = $("shop-content");
+  toolbar.hidden = PRODUCTS.length === 0;
+
+  if (PRODUCTS.length === 0) {
+    box.innerHTML =
+      '<div class="empty">' +
+        '<div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.7-5h14.6L21 9M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-6h6v6"/></svg></div>' +
+        "<h3>المنتجات تُضاف قريباً</h3>" +
+        "<p>نجهّز لكم تشكيلة مختارة، تابعونا وستظهر المنتجات هنا قريباً.</p>" +
+      "</div>";
+    return;
+  }
+
+  // تصنيفات
+  var cats = [];
+  PRODUCTS.forEach(function (p) {
+    if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category);
+  });
+  $("chips").innerHTML = ["",].concat(cats).map(function (c) {
+    return '<button type="button" data-category="' + esc(c) + '" aria-pressed="' +
+      (activeCategory === c) + '">' + esc(c || "الكل") + "</button>";
+  }).join("");
+  $("chips").hidden = cats.length === 0;
+
+  var q = searchText.trim();
+  var visible = PRODUCTS.filter(function (p) {
+    return (!activeCategory || p.category === activeCategory) &&
+      (!q || p.name.indexOf(q) !== -1 || (p.description || "").indexOf(q) !== -1);
+  });
+
+  if (visible.length === 0) {
+    box.innerHTML = '<div class="empty"><h3>لا توجد نتائج</h3>' +
+      "<p>لا توجد منتجات مطابقة لبحثك، جرّب كلمة أخرى.</p></div>";
+    return;
+  }
+
+  box.innerHTML = '<ul class="grid">' + visible.map(function (p) {
+    var qty = cart[p.id] || 0;
+    var soldOut = p.stock === 0;
+    var discount = p.compareAt && p.compareAt > p.price
+      ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
+    return "<li class=\"card\">" +
+      '<div class="card-media">' + mediaHtml(p) +
+        (discount ? '<span class="discount">خصم ' + discount + "٪</span>" : "") +
+        (soldOut ? '<span class="soldout">نفدت الكمية</span>' : "") +
+      "</div>" +
+      '<div class="card-body">' +
+        (p.category ? '<span class="card-cat">' + esc(p.category) + "</span>" : "") +
+        "<h3>" + esc(p.name) + "</h3>" +
+        (p.description ? '<p class="card-desc">' + esc(p.description) + "</p>" : "") +
+        '<div class="card-foot">' +
+          '<div class="price-row"><span class="price">' + money(p.price) + "</span>" +
+            (discount ? '<span class="compare">' + money(p.compareAt) + "</span>" : "") +
+          "</div>" +
+          (!soldOut && p.stock <= 5
+            ? '<p class="low-stock">باقي ' + p.stock + " فقط</p>" : "") +
+          (qty === 0
+            ? '<button type="button" class="btn add-btn" data-action="add" data-id="' + p.id + '"' +
+                (soldOut ? " disabled" : "") +
+                ' aria-label="أضف ' + esc(p.name) + ' إلى السلة">أضف للسلة</button>'
+            : stepperHtml(p, qty)) +
+        "</div>" +
+      "</div></li>";
+  }).join("") + "</ul>";
+}
+
+function renderCart() {
+  var box = $("cart-content");
+  var lines = cartLines();
+
+  if (lines.length === 0) {
+    box.innerHTML =
+      '<div class="empty">' +
+        '<div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg></div>' +
+        "<h3>سلتك فارغة</h3><p>أضف منتجات من المتجر لتظهر هنا.</p>" +
+        '<button type="button" class="btn" data-action="browse">تصفح المنتجات</button>' +
+      "</div>";
+    return;
+  }
+
+  var sub = subtotal();
+  var total = sub + DELIVERY_FEE;
+
+  var linesHtml = lines.map(function (l) {
+    var p = l.product;
+    return '<li class="line">' + mediaHtml(p) +
+      '<div class="line-body"><h3>' + esc(p.name) + "</h3>" +
+      '<p class="line-unit">' + money(p.price) + " للقطعة</p>" +
+      '<div class="line-row">' + stepperHtml(p, l.qty) +
+      '<span class="line-total">' + money(p.price * l.qty) + "</span></div>" +
+      "</div></li>";
+  }).join("");
+
+  box.innerHTML =
+    '<div class="cart-layout">' +
+      '<section aria-label="منتجات السلة"><h2>سلة التسوق</h2>' +
+        '<ul class="lines">' + linesHtml + "</ul>" +
+        '<dl class="totals">' +
+          '<div class="row"><dt>المجموع الفرعي</dt><dd>' + money(sub) + "</dd></div>" +
+          '<div class="row"><dt>التوصيل</dt><dd>' +
+            (DELIVERY_FEE === 0 ? "مجاني" : money(DELIVERY_FEE)) + "</dd></div>" +
+          '<div class="row grand"><dt>الإجمالي</dt><dd>' + money(total) + "</dd></div>" +
+          '<p class="pay-note">الدفع عند الاستلام أو بالتحويل بعد تأكيد الطلب.</p>' +
+        "</dl>" +
+      "</section>" +
+      '<section aria-label="بيانات الطلب"><h2>بيانات التوصيل</h2>' +
+        '<form class="checkout" id="checkout-form" novalidate>' +
+          '<div class="field"><label for="f-name">الاسم الكامل *</label>' +
+            '<input class="input" id="f-name" autocomplete="name" />' +
+            '<p class="error" id="e-name" role="alert" hidden>اكتب اسمك</p></div>' +
+          '<div class="field"><label for="f-phone">رقم الجوال *</label>' +
+            '<input class="input ltr" id="f-phone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel" />' +
+            '<p class="error" id="e-phone" role="alert" hidden>اكتب رقم جوال صحيح</p></div>' +
+          '<div class="field"><label for="f-city">المدينة</label>' +
+            '<input class="input" id="f-city" autocomplete="address-level2" /></div>' +
+          '<div class="field"><label for="f-address">العنوان</label>' +
+            '<input class="input" id="f-address" placeholder="الحي، الشارع، رقم المبنى" autocomplete="street-address" /></div>' +
+          '<div class="field"><label for="f-notes">ملاحظات</label>' +
+            '<textarea class="input" id="f-notes" rows="2"></textarea></div>' +
+          '<button type="submit" class="btn">تأكيد الطلب · ' + money(total) + "</button>" +
+        "</form>" +
+      "</section>" +
+    "</div>";
+
+  $("checkout-form").addEventListener("submit", submitOrder);
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  var name = $("f-name").value.trim();
+  var phone = $("f-phone").value.trim();
+  var city = $("f-city").value.trim();
+  var address = $("f-address").value.trim();
+  var notes = $("f-notes").value.trim();
+
+  var ok = true;
+  $("e-name").hidden = !!name; if (!name) ok = false;
+  var phoneOk = phone.replace(/\D/g, "").length >= 9;
+  $("e-phone").hidden = phoneOk; if (!phoneOk) ok = false;
+  if (!ok) return;
+
+  var lines = cartLines();
+  var sub = subtotal();
+  var total = sub + DELIVERY_FEE;
+  var parts = ["طلب جديد من " + STORE_NAME, "——————————"];
+  lines.forEach(function (l) {
+    parts.push("• " + l.product.name + " × " + l.qty + " = " + money(l.product.price * l.qty));
+  });
+  parts.push("——————————");
+  parts.push("المجموع الفرعي: " + money(sub));
+  parts.push("التوصيل: " + (DELIVERY_FEE === 0 ? "مجاني" : money(DELIVERY_FEE)));
+  parts.push("الإجمالي: " + money(total));
+  parts.push("");
+  parts.push("الاسم: " + name);
+  parts.push("الجوال: " + phone);
+  if (city) parts.push("المدينة: " + city);
+  if (address) parts.push("العنوان: " + address);
+  if (notes) parts.push("ملاحظات: " + notes);
+  lastOrderText = parts.join("\n");
+
+  $("order-summary").textContent = lastOrderText;
+  var wa = $("whatsapp-send");
+  if (WHATSAPP_NUMBER) {
+    wa.href = "https://wa.me/" + WHATSAPP_NUMBER.replace(/\D/g, "") +
+      "?text=" + encodeURIComponent(lastOrderText);
+    wa.hidden = false;
+    $("done-hint").textContent = "اضغط «إرسال الطلب واتساب» ليصل طلبك للمتجر مباشرة ويتم تأكيده.";
+  } else {
+    wa.hidden = true;
+    $("done-hint").textContent = "انسخ تفاصيل طلبك وأرسلها للمتجر ليتم تأكيده وتجهيزه.";
+  }
+
+  cart = {};
+  view = "done";
+  showNotice("");
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function render() {
+  $("view-shop").hidden = view !== "shop";
+  $("view-cart").hidden = view !== "cart";
+  $("view-done").hidden = view !== "done";
+  $("tab-shop").setAttribute("aria-pressed", view === "shop" ? "true" : "false");
+  $("tab-cart").setAttribute("aria-pressed", view === "cart" ? "true" : "false");
+
+  var count = cartCount();
+  var badge = $("cart-badge");
+  badge.hidden = count === 0;
+  badge.textContent = count;
+  $("tab-cart").setAttribute("aria-label", "السلة، " + count + " منتج");
+
+  if (view === "shop") renderShop();
+  if (view === "cart") renderCart();
+
+  var bar = $("checkout-bar");
+  bar.hidden = !(view === "shop" && count > 0);
+  if (!bar.hidden) {
+    $("checkout-bar-label").textContent = "إتمام الطلب (" + count + ")";
+    $("checkout-bar-total").textContent = money(subtotal());
+  }
+}
+
+function go(next) {
+  view = next;
+  showNotice("");
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+document.addEventListener("click", function (e) {
+  var chip = e.target.closest("[data-category]");
+  if (chip) { activeCategory = chip.getAttribute("data-category"); renderShop(); return; }
+
+  var btn = e.target.closest("[data-action]");
+  if (!btn || btn.disabled) return;
+  var action = btn.getAttribute("data-action");
+  if (action === "browse") { go("shop"); return; }
+  var product = productById(Number(btn.getAttribute("data-id")));
+  if (!product) return;
+  var qty = cart[product.id] || 0;
+  if (action === "add") setQty(product, 1);
+  if (action === "inc") setQty(product, qty + 1);
+  if (action === "dec") setQty(product, qty - 1);
+});
+
+$("search").addEventListener("input", function (e) {
+  searchText = e.target.value;
+  renderShop();
+});
+$("tab-shop").addEventListener("click", function () { go("shop"); });
+$("tab-cart").addEventListener("click", function () { go("cart"); });
+$("checkout-bar-btn").addEventListener("click", function () { go("cart"); });
+$("back-shop").addEventListener("click", function () { go("shop"); });
+$("copy-order").addEventListener("click", function () {
+  function done() { showNotice("تم نسخ تفاصيل الطلب."); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastOrderText).then(done, function () {
+      showNotice("تعذّر النسخ التلقائي، حدّد نص الطلب وانسخه يدوياً.");
+    });
+  } else {
+    showNotice("حدّد نص الطلب وانسخه يدوياً.");
+  }
+});
+
+$("delivery-point").textContent =
+  DELIVERY_FEE === 0 ? "توصيل مجاني" : "التوصيل " + money(DELIVERY_FEE);
+$("year").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
